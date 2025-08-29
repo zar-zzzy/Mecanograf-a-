@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica de Mecanografía</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Práctica de Mecanografía</h1>
+        <div class="preferences">
+            <label>
+                Modo
+                <select id="mode-select">
+                    <option value="lessons">Desde 0 (lecciones)</option>
+                    <option value="paragraphs">Párrafos grandes</option>
+                </select>
+            </label>
+            <label>
+                Idioma del teclado
+                <select id="layout-select">
+                    <option value="es">Español (ES)</option>
+                    <option value="en">Inglés (EN)</option>
+                </select>
+            </label>
+            <label>
+                Tipo de teclado
+                <select id="keyboard-formfactor">
+                    <option value="100">100% (completo)</option>
+                    <option value="tkl">TKL (sin numérico)</option>
+                    <option value="75">75%</option>
+                    <option value="65">65%</option>
+                    <option value="60">60%</option>
+                </select>
+            </label>
+            <label>
+                Zoom teclado
+                <select id="keyboard-size">
+                    <option value="0.9">Pequeño</option>
+                    <option value="1">Mediano</option>
+                    <option value="1.2">Grande</option>
+                </select>
+            </label>
+            <label id="paragraph-size-wrapper" class="hidden">
+                Tamaño del párrafo
+                <select id="paragraph-size">
+                    <option value="short">Corto</option>
+                    <option value="medium" selected>Medio</option>
+                    <option value="long">Largo</option>
+                </select>
+            </label>
+            <label id="paragraph-source-wrapper" class="hidden">
+                Fuente del texto
+                <select id="paragraph-source">
+                    <option value="builtin">Predeterminados</option>
+                    <option value="custom">Personalizados</option>
+                </select>
+            </label>
+            <button id="btn-new" class="btn primary">Nuevo</button>
+            <button id="btn-reset" class="btn">Reiniciar</button>
+            <button id="btn-pause" class="btn">Pausar</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section class="typing-section">
+            <div id="text-container" class="text-container" aria-live="polite" aria-label="Texto para escribir">
+                <!-- Texto objetivo renderizado dinámicamente -->
+            </div>
+            <input id="hidden-input" class="hidden-input" autocomplete="off" autocapitalize="off" spellcheck="false" />
+            <div class="hints">Pulsa dentro del área de texto para empezar. Escape para pausar.</div>
+
+            <div class="card keyboard-wrapper">
+                <div class="keyboard-header">
+                    <span>Teclado</span>
+                    <label class="toggle-caps">
+                        <input type="checkbox" id="caps-visual" /> Caps
+                    </label>
+                </div>
+                <div id="keyboard" class="keyboard" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <div class="card metrics">
+                <div class="metric"><span class="label">WPM</span><span id="metric-wpm" class="value">0</span></div>
+                <div class="metric"><span class="label">Precisión</span><span id="metric-accuracy" class="value">100%</span></div>
+                <div class="metric"><span class="label">Errores</span><span id="metric-errors" class="value">0</span></div>
+                <div class="metric"><span class="label">Tiempo</span><span id="metric-time" class="value">0.0s</span></div>
+            </div>
+
+            <div id="custom-card" class="card hidden">
+                <div class="keyboard-header" style="margin-bottom:8px;">
+                    <span>Párrafos personalizados</span>
+                    <span id="custom-count" class="muted">0</span>
+                </div>
+                <textarea id="custom-input" rows="5" placeholder="Pega o escribe tu párrafo aquí..."></textarea>
+                <div style="display:flex; gap:8px; margin-top:8px;">
+                    <button id="btn-add-custom" class="btn primary">Agregar</button>
+                    <button id="btn-clear-custom" class="btn">Borrar todo</button>
+                </div>
+                <div id="custom-preview" class="custom-preview"></div>
+            </div>
+
+            <!-- Historial eliminado para simplificar la interfaz -->
+        </aside>
+    </main>
+
+    <footer class="app-footer">
+        <span>Preferencias guardadas automáticamente en este dispositivo.</span>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Permite enfocar el input al hacer clic en el texto objetivo
+        document.addEventListener('DOMContentLoaded', () => {
+            const textContainer = document.getElementById('text-container');
+            const input = document.getElementById('hidden-input');
+            textContainer.addEventListener('click', () => input.focus());
+        });
+    </script>
+</body>
+</html>
+
+
